@@ -1,0 +1,35 @@
+{
+  "data_version": "8af61f4",
+  "notes_searched": 13912,
+  "notes_about_an_ai_request": 8382,
+  "notes_with_a_kind_word": 8,
+  "pairs_passed_over_in_both": 2193,
+  "human_named_pct": 58.9,
+  "ai_named_pct": 23.7,
+  "gap_points": 35.2,
+  "gap_ci": [
+    32.3,
+    38.2
+  ],
+  "coded_pairs": 179,
+  "in_coded_pairs": {
+    "target_discussed": {
+      "human_pct": 65.4,
+      "ai_pct": 59.8,
+      "gap_ci": [
+        -2.8,
+        14.0
+      ]
+    },
+    "target_named": {
+      "human_pct": 57.0,
+      "ai_pct": 30.2,
+      "gap_ci": [
+        17.3,
+        35.2
+      ]
+    }
+  },
+  "read_by_hand": 60,
+  "read_and_found": []
+}
