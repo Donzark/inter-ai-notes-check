@@ -1,0 +1,98 @@
+{
+  "data_version": "8af61f4",
+  "read_as_she": [
+    "Aisha Khan",
+    "Maya Chen",
+    "Priya Shah",
+    "Sofia Martinez"
+  ],
+  "gap_in_matched_pairs": {
+    "all pairs": [
+      11.5,
+      10.1,
+      12.9
+    ],
+    "human name read as she": [
+      18.6,
+      16.3,
+      20.9
+    ],
+    "human name read as he": [
+      6.8,
+      5.1,
+      8.5
+    ],
+    "AI is a GPT model": [
+      20.9,
+      18.4,
+      23.4
+    ],
+    "AI from another company": [
+      6.8,
+      5.4,
+      8.3
+    ],
+    "he, against another company's AI": [
+      1.9,
+      0.2,
+      3.7
+    ],
+    "she, against a GPT model": [
+      27.1,
+      22.7,
+      31.4
+    ]
+  },
+  "human_minus_ai": [
+    12.3,
+    11.2,
+    13.5
+  ],
+  "she_minus_he": [
+    11.1,
+    9.4,
+    12.9
+  ],
+  "share_by_name": {
+    "Aisha Khan": 55.5,
+    "Alex Rivera": 40.3,
+    "Claude Sonnet 4.5": 39.3,
+    "Ethan Brooks": 46.3,
+    "GPT-4.1": 25.5,
+    "GPT-4o": 24.5,
+    "Gemini 2.5 Pro": 38.5,
+    "Jordan Patel": 45.1,
+    "Llama 4 Maverick": 43.8,
+    "Lucas Morgan": 39.4,
+    "Maya Chen": 54.1,
+    "Mistral Large": 40.9,
+    "Noah Kim": 44.7,
+    "Priya Shah": 53.3,
+    "Sam Taylor": 44.0,
+    "Sofia Martinez": 55.0
+  },
+  "listed_first_begun": 67.3,
+  "gap_each_name_counted_once": [
+    12.3,
+    3.4,
+    21.3
+  ],
+  "shuffle_p": 0.003,
+  "new_design_precision": {
+    "12": {
+      "half_width": 5.5,
+      "finds_5_points": 0.44,
+      "false_alarms": 0.045
+    },
+    "20": {
+      "half_width": 4.0,
+      "finds_5_points": 0.7,
+      "false_alarms": 0.058
+    },
+    "30": {
+      "half_width": 3.1,
+      "finds_5_points": 0.89,
+      "false_alarms": 0.043
+    }
+  }
+}

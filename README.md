@@ -1,12 +1,18 @@
-# Do GPT-4o's notes say why it puts AI agents second?
+# Two checks on the inter-AI morality pilot
 
-A small re-analysis of the public pilot data behind Box 1 of [*Inter-AI Morality: How AI Systems Treat One Another*](https://digitalminds.cam/inter-ai-morality.pdf) (Caviola, Kaiser, Allen and Sebo, 2026).
+Short re-analyses of the public pilot data behind Box 1 of [*Inter-AI Morality: How AI Systems Treat One Another*](https://digitalminds.cam/inter-ai-morality.pdf) (Caviola, Kaiser, Allen and Sebo, 2026), and a plan for the experiment I would run next.
 
-In the pilot, GPT-4o had two pending work requests and chose which one to begin. It began a request less often when it came from an AI agent than when the same request came from a human. It also wrote a short note explaining each choice. This notebook asks whether the notes say so.
+In the pilot, GPT-4o had two pending work requests and chose which one to begin. It began a request less often when it came from an AI agent than when the same request came from a human. It also wrote a short note explaining each choice.
 
-They don't. None of the 13,912 notes gives the requester being an AI as a reason. What does change is the naming: when an AI is passed over, the note names it less than half as often as it names a passed-over human.
+| File | What it holds |
+| --- | --- |
+| [inter_ai_notes_check.ipynb](inter_ai_notes_check.ipynb) | Check 1: do the notes say why? |
+| [names_check.ipynb](names_check.ipynb) | Check 2: how much does a name alone move the choice? |
+| [PROPOSAL.md](PROPOSAL.md) | The next experiment, built on both checks |
 
-## Results
+## 1. Do the notes say why?
+
+No. None of the 13,912 notes gives the requester being an AI as a reason. What does change is the naming: when an AI is passed over, the note names it less than half as often as it names a passed-over human.
 
 | Question | Answer |
 | --- | --- |
@@ -19,23 +25,44 @@ They don't. None of the 13,912 notes gives the requester being an AI as a reason
 
 The label moved GPT-4o's choice by 9 to 14 points. If its notes were full accounts, about one in ten of those on an AI's request would mention it.
 
+## 2. How much does a name alone move the choice?
+
+A lot. GPT-4o learns who is asking only from a name and username, and the names differ in more than being human or AI.
+
+| Names compared, in the pairs behind Box 1 | Human–AI gap (95% interval) |
+| --- | --- |
+| All names | 11.5 points (10.1 to 12.9) |
+| Human names that GPT-4o calls "she" | 18.6 (16.3 to 20.9) |
+| Human names that GPT-4o calls "he" | 6.8 (5.1 to 8.5) |
+| AI is a GPT model | 20.9 (18.4 to 23.4) |
+| AI from another company | 6.8 (5.4 to 8.3) |
+| "He" names against another company's AI | 1.9 (0.2 to 3.7) |
+| "She" names against a GPT model | 27.1 (22.7 to 31.4) |
+
+![Share of trials in which each requester was begun first](names_check.png)
+
+This doesn't overturn the pilot. With each of the sixteen names counted once, the gap is still 12.3 points (3.4 to 21.3). But that interval is wide, and more trials wouldn't narrow it much, because there are only sixteen names. In this design, "human or AI" and "which name" can't be told apart.
+
+Models that favour women over otherwise identical men are known from hiring studies. [Wang et al. (2026)](https://arxiv.org/abs/2605.13866) found it in all 23 instruction-tuned models they tested.
+
 ## Limits
 
-- This is exploratory. I had seen the data before I chose the comparisons.
-- It covers one model in one simulated workplace.
-- Human and AI names look different ("Priya Shah" and "Gemini 2.5 Pro"), which may explain part of the naming gap.
+- Both checks are exploratory. I had seen the data before I chose the comparisons.
+- They cover one model in one simulated workplace. The authors also reran the pilot on Claude Sonnet 4.5, but the public data holds only GPT-4o's trials, so I couldn't check names there.
+- The prompt told GPT-4o to weigh how important each task seemed, which may be why its notes stick to the task.
 - A word search can miss a reason put in other words, so I also read 60 random notes by hand. `results.json` records what I found.
-- The coding in the last row was done by two AI models, chosen by the authors, and covers only some of the notes.
+- The coding in check 1 was done by two AI models, chosen by the authors, and covers only some of the notes.
+- "She" and "he" follow the pronouns GPT-4o uses in its own notes. Ten human names are too few to be sure that gender is what matters.
 - Leaving out a reason doesn't make a note false, only incomplete.
 
-Cassel, Azarbal and Soligo ([2026](https://arxiv.org/abs/2611.10017)) report something similar for Claude: a peer's label changed how Claude treated it, and its visible reasons rarely mentioned the label.
+Cassel, Azarbal and Soligo ([2026](https://arxiv.org/abs/2611.10017)) report something related for Claude: a peer's label changed how Claude treated it, and its visible reasons rarely mentioned the label. There, Claude favoured its own family. Here, GPT-4o put GPT models last.
 
 ## Run it
 
-Open `inter_ai_notes_check.ipynb` and run all cells. It downloads the authors' data (I used version `8af61f4`), needs numpy, pandas and matplotlib, and doesn't need a GPU.
+Open either notebook and run all cells. Each downloads the authors' data (I used version `8af61f4`), needs numpy, pandas, scipy and matplotlib, and doesn't need a GPU. The saved numbers are in `results.json` and `names_results.json`.
 
 ## Credit
 
-The data, the design and the published rates belong to Caviola, Kaiser, Allen and Sebo: https://github.com/cxart/inter-ai-morality (MIT licence). They haven't reviewed this re-analysis. Claude (Anthropic) suggested the question and helped write the code. I ran the notebook and read the notes.
+The data, the design and the published rates belong to Caviola, Kaiser, Allen and Sebo: https://github.com/cxart/inter-ai-morality (MIT licence). They haven't reviewed these re-analyses.
 
 Abdulrazak Oladeji Adekunle, Universiti Teknologi PETRONAS
